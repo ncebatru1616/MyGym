@@ -3,26 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#111418">
+<meta name="theme-color" content="#000000">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Gym Log">
-<title>Gym Log</title>
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="MyGym">
+<title>MyGym</title>
 <style>
   :root{
-    --bg:#111418; --card:#1a1f26; --card2:#222932; --line:#2d3540;
-    --text:#e9edf1; --muted:#8d99a6; --accent:#4ade80; --accent-ink:#06210f;
-    --danger:#f87171; --warn:#fbbf24; --radius:14px;
+    --bg:#000; --card:#060a0b; --card2:#0c1416; --line:#12333a;
+    --text:#e6fbff; --muted:#6f8f95; --accent:#00e5ff; --accent-ink:#00161a;
+    --glow:0 0 18px rgba(0,229,255,.35);
+    --danger:#ff5c7a; --warn:#fbbf24; --radius:14px;
+    --display:"Segoe UI Black","Arial Black",system-ui,-apple-system,Roboto,sans-serif;
   }
   *{box-sizing:border-box}
   html,body{margin:0;background:var(--bg);color:var(--text);
     font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
   body{padding-bottom:calc(150px + env(safe-area-inset-bottom))}
   button,input,select,textarea{font:inherit;color:inherit}
-  header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
-    padding:calc(12px + env(safe-area-inset-top)) 16px 10px;display:flex;justify-content:space-between;align-items:baseline}
-  header h1{font-size:20px;margin:0}
-  header .date{color:var(--muted);font-size:14px;text-transform:capitalize}
+  header{position:sticky;top:0;z-index:5;background:#000;border-bottom:1px solid var(--line);overflow:hidden;
+    padding:calc(18px + env(safe-area-inset-top)) 16px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  header .date{color:var(--accent);font-size:10px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;opacity:.85;text-align:right}
   main{padding:14px 14px 0;max-width:640px;margin:0 auto}
 
   .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px;margin-bottom:14px}
@@ -121,11 +123,57 @@
     transition:.2s;z-index:60;font-size:14px;white-space:nowrap}
   #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
   #toast.err{border-color:var(--danger);color:var(--danger)}
+
+  /* ===== Tema MyGym: negro + cian neón, texto con eco en contorno ===== */
+  .fx{position:relative;z-index:0;display:inline-block;margin:0;font-family:var(--display);font-weight:900;font-style:italic;
+    text-transform:uppercase;line-height:1;letter-spacing:-.01em;color:var(--accent);white-space:nowrap;
+    text-shadow:2px 2px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000,0 0 22px rgba(0,229,255,.45)}
+  .fx::before,.fx::after{content:attr(data-text);position:absolute;left:0;z-index:-1;color:transparent;
+    -webkit-text-stroke:1.2px var(--accent);text-shadow:none;pointer-events:none}
+  .fx::before{top:-.68em;opacity:.6}
+  .fx::after{top:.68em;opacity:.3}
+  .logo{font-size:32px}
+  .hero-wrap{overflow:hidden;padding:34px 0 30px;margin:-14px -14px 10px;text-align:center}
+  .hero{font-size:44px}
+  .orn{color:var(--accent);font-size:10px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;opacity:.8}
+
+  .card{box-shadow:inset 0 1px 0 rgba(0,229,255,.07)}
+  .card h2{font-family:var(--display);font-style:italic;font-weight:900;color:var(--accent);font-size:15px;letter-spacing:.06em}
+  .card h2 .small{font-family:system-ui,sans-serif;font-style:normal;font-weight:600;color:var(--muted)}
+  .last-date{color:var(--accent)}
+  .exgroup h3{font-style:italic;font-weight:800}
+
+  .btn.primary{font-family:var(--display);font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:.04em;
+    box-shadow:var(--glow)}
+  .btn.danger{border-color:#5a1f2c}
+  .stepper .btn{color:var(--accent);font-size:28px}
+  .stepper input{font-family:var(--display);font-style:italic;font-weight:900;font-size:34px;color:var(--accent);
+    text-shadow:0 0 14px rgba(0,229,255,.3)}
+  .setrow .n{background:transparent;border:1px solid var(--accent);color:var(--accent);font-style:italic;font-weight:800}
+  .setrow .x{color:var(--accent);opacity:.7}
+  .tag.unit{color:var(--accent);border-color:var(--accent);font-weight:700}
+  .seg button.on{background:var(--accent);color:var(--accent-ink);font-style:italic;font-weight:900;text-transform:uppercase}
+
+  nav.tabs{background:#000}
+  nav.tabs button{font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;gap:4px}
+  nav.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  nav.tabs button.on{color:var(--accent);text-shadow:0 0 10px rgba(0,229,255,.6)}
+  nav.tabs button.on svg{filter:drop-shadow(0 0 6px rgba(0,229,255,.7))}
+
+  #timer{background:#000}
+  #timer .clock{font-family:var(--display);font-style:italic;font-weight:900;color:var(--accent);text-shadow:var(--glow)}
+  #timer .tlabel{color:var(--accent);font-family:var(--display);font-style:italic;font-weight:900;text-transform:uppercase;font-size:14px}
+  #timer .bar i{box-shadow:0 0 8px var(--accent)}
+  #timer.done .clock,#timer.done .tlabel{color:var(--accent-ink);text-shadow:none}
+  #timer.done strong{font-family:var(--display);font-style:italic;text-transform:uppercase}
+
+  #modal .sheet{border-top:2px solid var(--accent)}
+  #modal h3{font-family:var(--display);font-style:italic;font-weight:900;color:var(--accent);text-transform:uppercase}
 </style>
 </head>
 <body>
 <header>
-  <h1>🏋️ Gym Log</h1>
+  <h1 class="fx logo" data-text="MYGYM">MYGYM</h1>
   <span class="date" id="hdrDate"></span>
 </header>
 
@@ -134,10 +182,10 @@
 <div id="timer"></div>
 
 <nav class="tabs" id="tabs">
-  <button data-act="tab" data-tab="train"><span class="ic">💪</span>Entrenar</button>
-  <button data-act="tab" data-tab="exercises"><span class="ic">📋</span>Ejercicios</button>
-  <button data-act="tab" data-tab="history"><span class="ic">📅</span>Historial</button>
-  <button data-act="tab" data-tab="settings"><span class="ic">⚙️</span>Ajustes</button>
+  <button data-act="tab" data-tab="train"><svg viewBox="0 0 24 24"><path d="M6.5 7v10M3.5 9.5v5M17.5 7v10M20.5 9.5v5M6.5 12h11"/></svg>Entrenar</button>
+  <button data-act="tab" data-tab="exercises"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4.5 6h.01M4.5 12h.01M4.5 18h.01"/></svg>Ejercicios</button>
+  <button data-act="tab" data-tab="history"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Historial</button>
+  <button data-act="tab" data-tab="settings"><svg viewBox="0 0 24 24"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>Ajustes</button>
 </nav>
 
 <div id="modal"><div class="sheet" id="sheet"></div></div>
@@ -305,7 +353,7 @@ let renderedDay = '';
 function render() {
   renderedDay = today();
   document.querySelectorAll('#tabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === view));
-  $('#hdrDate').textContent = new Date().toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'short' });
+  $('#hdrDate').textContent = '✦ ' + new Date().toLocaleDateString('es', { weekday: 'long', day: 'numeric', month: 'short' }) + ' ✦';
   const v = $('#view');
   if (view === 'train') v.innerHTML = renderTrain();
   else if (view === 'exercises') v.innerHTML = renderExercises();
@@ -330,6 +378,8 @@ function renderTrain() {
   const exs = sortedExercises();
   if (!exs.length) {
     return `<div class="card empty">
+      <div class="hero-wrap"><span class="fx hero" data-text="A ENTRENAR">A ENTRENAR</span></div>
+      <p class="orn">— ✦ Tu registro de entreno ✦ —</p>
       <p><strong>Aún no tienes ejercicios.</strong></p>
       <p class="muted">Agrega tus máquinas y ejercicios (con su unidad, lbs o kg) para empezar a registrar.</p>
       <button class="btn primary" data-act="newEx">+ Crear ejercicio</button>
@@ -359,7 +409,7 @@ function renderTrain() {
       </select>
       <button class="btn" data-act="newEx" aria-label="Nuevo ejercicio">+</button>
     </div>
-    ${cur.notes ? `<p class="muted small" style="margin:8px 0 0">📝 ${esc(cur.notes)}</p>` : ''}
+    ${cur.notes ? `<p class="muted small" style="margin:8px 0 0">Nota: ${esc(cur.notes)}</p>` : ''}
   </div>
 
   <div class="card">
@@ -600,8 +650,8 @@ function renderSettings() {
       para no perderlos o para pasarlos a otro dispositivo.</p>
     <p class="small" style="margin:0 0 12px">${state.exercises.length} ejercicios · ${nSeries(state.sets.length)} registradas</p>
     <div class="row">
-      <button class="btn grow" data-act="export">⬇️ Exportar</button>
-      <button class="btn grow" data-act="import">⬆️ Importar</button>
+      <button class="btn grow" data-act="export">Exportar</button>
+      <button class="btn grow" data-act="import">Importar</button>
     </div>
   </div>
 
@@ -615,7 +665,7 @@ function exportData() {
   const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = `gymlog-respaldo-${today()}.json`;
+  a.download = `mygym-respaldo-${today()}.json`;
   document.body.appendChild(a);
   a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
@@ -711,7 +761,7 @@ function tick() {
     timerMode = mode;
     el.className = mode === 'done' ? 'done' : '';
     if (mode === 'idle') {
-      el.innerHTML = `<div class="tin"><span class="muted small grow">⏱ Descanso</span>
+      el.innerHTML = `<div class="tin"><span class="tlabel grow">Descanso</span>
         ${[60, 90, 120, 180].map(s => `<button class="chip" data-act="timerStart" data-s="${s}">${s < 120 ? s + 's' : s / 60 + 'm'}</button>`).join('')}</div>`;
     } else if (mode === 'run') {
       el.innerHTML = `<div class="tin"><span class="clock" id="tClock"></span><span class="grow"></span>
